@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Tiishaa's Birthday Universe</title>
+<meta name="theme-color" content="#2a0b22"><meta property="og:type" content="website"><meta property="og:title" content="Tiishaa's Birthday Universe ✨"><meta property="og:description" content="Tu as reçu une enveloppe. Ouvre-la et monte le son."><meta property="og:image" content="https://nianibatraore-del.github.io/tiishaa-birthday-universe/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--deep:#1d0718;--plum:#3d1032;--mid:#5c1a4b;--pink:#f49ad6;--hot:#d84dbd;--gold:#f2cf7e;--cream:#fff3f8;--soft:#e3c3d8;--serif:"Bodoni Moda",Didot,"Playfair Display",Georgia,serif}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:74px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--deep);color:var(--cream);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure,ul{margin:0;padding:0}h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;text-wrap:balance}h2{font-size:clamp(38px,9vw,60px)}
+img,video,svg{display:block;max-width:100%}img{height:auto}
+button,.btn{font:600 17px/1.2 Figtree,system-ui,sans-serif;min-height:50px;padding:12px 24px;border:0;border-radius:99px;background:var(--hot);color:#22061b;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:hover,.btn:hover{background:var(--pink)}.line{background:none;color:var(--cream);box-shadow:inset 0 0 0 1.5px #f49ad688}.line:hover{background:#f49ad622}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}[hidden]{display:none!important}
+.band{position:relative;padding:clamp(70px,11vw,120px) max(5vw,18px)}.in{max-width:1120px;margin:auto}.lead{color:var(--soft);max-width:34em;margin:14px 0 30px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<canvas id="sky" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1"></canvas>
+<style>
+#env{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:30px;text-align:center;padding:20px;background:radial-gradient(circle at 24% 26%,#8d2f86,transparent 52%),radial-gradient(circle at 82% 78%,#6b3a2c,transparent 46%),var(--plum);overflow:hidden}
+#env h1{font-size:clamp(36px,9.5vw,58px)}#env p{color:var(--soft)}
+#mail{--w:min(86vw,440px,62vh);position:relative;width:var(--w);height:calc(var(--w)*.68);padding:0;border-radius:10px;background:#b9468f!important;perspective:1100px;box-shadow:0 30px 60px #0009;animation:bob 3.4s ease-in-out infinite}
+#mail>*{position:absolute}
+#mail .paper{left:6%;right:6%;top:7%;height:86%;background:#fff6ea;color:#4a1239;border-radius:6px;display:grid;place-content:center;font:500 calc(var(--w)*.074)/1.12 var(--serif);padding:8px}
+#mail .paper i{color:#a82a8a;font-size:1.22em}
+#mail .pocket{inset:0;border-radius:10px;background:linear-gradient(#e58cc6,#c9559f);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+#mail .fold{inset:0;border-radius:10px;background:linear-gradient(#f3a9d8,#dd75b8);clip-path:polygon(0 100%,50% 47%,100% 100%)}
+#mail .flap{left:0;right:0;top:0;height:62%;transform-origin:50% 0;background:linear-gradient(#f0a0d2,#d565af);clip-path:polygon(0 0,100% 0,54% 96%,50% 100%,46% 96%);border-radius:10px 10px 0 0}
+#mail .seal{left:50%;top:60%;width:22%;aspect-ratio:1;translate:-50% -50%;border-radius:47% 53% 50% 50%/52% 48% 54% 46%;background:radial-gradient(circle at 35% 30%,#fff0bf,#f2cf7e 38%,#b98a34);color:#6d4710;display:grid;place-content:center;font:italic 500 calc(var(--w)*.13)/1 var(--serif);box-shadow:0 5px 12px #0006,inset 0 0 0 5px #fff2,inset 0 0 0 7px #8a621d55}
+@keyframes bob{50%{transform:translateY(-10px) rotate(.8deg)}}
+#env.go #mail{animation:none}
+#env.go .seal{animation:crack .45s forwards}#env.go .flap{animation:flap .8s .4s ease-in-out forwards}#env.go .paper{animation:rise 1.5s 1s cubic-bezier(.3,.8,.3,1) forwards}#env.go h1,#env.go p{animation:gone .4s forwards}
+#env.go{animation:leave .8s 3.1s forwards}
+@keyframes crack{60%{transform:scale(1.25)}to{transform:scale(0) rotate(40deg);opacity:0}}
+@keyframes flap{49%{z-index:3}50%{z-index:-1;transform:rotateX(90deg)}to{z-index:-1;transform:rotateX(180deg);filter:brightness(.85)}}
+@keyframes rise{0%{z-index:0}45%{transform:translateY(-82%);z-index:0}46%{z-index:6}to{z-index:6;transform:translateY(-4%) scale(1.14);box-shadow:0 20px 50px #0008}}
+@keyframes gone{to{opacity:0}}@keyframes leave{to{opacity:0;transform:scale(1.5);visibility:hidden}}
+</style>
+<div id="env"><h1>Tu as reçu une enveloppe</h1>
+<button id="mail" type="button" aria-label="Ouvrir l'enveloppe"><span class="paper"><span>Welcome to my<br><i>birthday universe</i></span></span><span class="pocket"></span><span class="fold"></span><span class="flap"></span><span class="seal">T</span></button>
+<p>Touche l'enveloppe et monte le son</p></div>
+
+<div id="page" inert>
+<style>
+header{position:sticky;top:0;z-index:8;background:#2a0b22ee;display:flex;align-items:center;padding:0 max(3vw,10px)}
+header nav{flex:1;display:flex;overflow-x:auto;scrollbar-width:none}header nav::-webkit-scrollbar{display:none}
+header a{flex:none;color:var(--soft);text-decoration:none;font-weight:600;font-size:16px;padding:18px 12px;box-shadow:inset 0 -3px 0 transparent}header a.on{color:var(--cream);box-shadow:inset 0 -3px 0 var(--hot)}
+#snd{flex:none;width:46px;min-height:46px;padding:0;margin-left:8px}#snd.off path:last-child{display:block}#snd path:last-child{display:none}
+@media(min-width:800px){header nav{justify-content:center}}
+</style>
+<header><nav aria-label="Sections"><a href="#univers" class="on">Univers</a><a href="#photos">Photos</a><a href="#wishlist">Wishlist</a><a href="#messages">Messages</a><a href="#playlist">Playlist</a></nav>
+<button id="snd" class="line off" type="button" aria-label="Lancer ou couper la musique"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path d="M3 3l18 18"/></svg></button></header>
+<main>
+<style>
+#univers{min-height:calc(100svh - 60px);display:grid;align-items:center;gap:clamp(20px,5vw,60px);padding-top:clamp(26px,5vw,60px);overflow:hidden}
+#univers h1{font-size:clamp(42px,11.5vw,82px)}#univers h1 i{display:block;background:linear-gradient(95deg,#f49ad6,#f7b9b0 45%,#f2cf7e);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.1em}
+#univers .lead{margin:12px 0 22px}.acts{display:flex;flex-wrap:wrap;gap:12px}
+#day{font:500 clamp(21px,5.4vw,28px)/1.3 var(--serif);color:var(--gold);margin-bottom:22px;font-variant-numeric:tabular-nums}
+#planet{position:relative;width:min(88vw,520px,56vh);aspect-ratio:1;margin:auto}
+#planet>img{position:absolute;inset:17%;width:66%;border-radius:50%;box-shadow:0 0 70px #f49ad677}
+#planet>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#planet::after{content:"";position:absolute;inset:17%;border-radius:50%;box-shadow:inset -26px -22px 50px #2a0320bb,inset 8px 8px 22px #ffd9f077}
+#front{z-index:2}.moon{animation:turn 16s linear infinite}
+@media(min-width:800px){#univers{grid-template-columns:1.05fr 1fr}#planet{order:2}}
+</style>
+<section class="band" id="univers">
+ <div id="planet"><svg viewBox="0 0 500 500" aria-hidden="true"><g transform="translate(0 62) rotate(-14 250 250)" fill="none"><path d="M8 250A242 66 0 0 1 492 250" stroke="#f2cf7e" stroke-width="9"/><path d="M34 250A216 52 0 0 1 466 250" stroke="#f49ad6" stroke-width="4"/></g></svg>
+ <img src="p21.jpg" width="604" height="604" alt="Portrait de Tiishaa">
+ <svg id="front" viewBox="0 0 500 500" aria-hidden="true"><g transform="translate(0 62) rotate(-14 250 250)" fill="none"><path d="M8 250A242 66 0 0 0 492 250" stroke="#f2cf7e" stroke-width="9"/><path d="M8 250A242 66 0 0 0 492 250" stroke="#fff3cf" stroke-width="2.5" transform="translate(0 -2)"/><path d="M34 250A216 52 0 0 0 466 250" stroke="#f49ad6" stroke-width="4"/><circle cx="392" cy="303" r="17" fill="#fff0bf"/><path d="M401 289A17 17 0 0 1 383 317A22 22 0 0 0 401 289Z" fill="#b98a34"/></g><g fill="#fff0bf"><path d="M66 78l7 20 20 7-20 7-7 20-7-20-20-7 20-7Z"/><path d="M448 396l5 14 14 5-14 5-5 14-5-14-14-5 14-5Z"/></g><circle cx="436" cy="70" r="20" fill="#d84dbd"/><path d="M446 53A20 20 0 0 1 425 87A26 26 0 0 0 446 53Z" fill="#7a2468"/></svg></div>
+ <div><h1>Welcome to my <i>birthday universe</i></h1>
+ <p class="lead">Moi c'est Tiishaa, et le 21 décembre, c'est mon jour. Fais un tour dans mon univers, et laisse-moi un petit mot avant de repartir.</p>
+ <p id="day" aria-live="off">21 décembre 2026</p>
+ <div class="acts"><a class="btn" href="#offrir">Laisser un cadeau ou un mot</a><a class="btn line" href="#photos">Voir mes photos</a></div></div>
+</section>
+
+<style>
+#photos{background:var(--plum)}#grid{columns:2;column-gap:12px}#grid button{display:block;width:100%;padding:0;border-radius:14px;overflow:hidden;margin:0 0 12px;break-inside:avoid;background:var(--mid)}#grid img{width:100%;transition:transform .5s}
+@media(hover:hover){#grid button:hover img{transform:scale(1.04)}}@media(min-width:800px){#grid{columns:4;column-gap:16px}#grid button{margin-bottom:16px}}
+#big{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%;color:var(--cream)}#big[open]{display:grid;place-content:center;justify-items:center;gap:18px}#big::backdrop{background:#150311f5}
+#big img{max-width:92vw;max-height:74vh;max-height:74svh;width:auto;border-radius:14px}#big div{display:flex;gap:8px}#big button{padding:12px 16px;font-size:16px}
+#film{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:30px;align-items:center;margin-top:60px}#film video{width:min(78vw,300px);aspect-ratio:9/16;border-radius:20px;margin:auto;background:#000}
+</style>
+<section class="band" id="photos"><div class="in"><h2>Ma galaxie en photos</h2><p class="lead">Pretty. Classy. Expensive. Touche une photo pour l'agrandir.</p><div id="grid"></div>
+ <div id="film"><video id="vid" src="video.mp4" poster="affiche.jpg" controls playsinline preload="none"></video><div><h3 style="font-size:clamp(30px,7vw,44px)">Et en vidéo</h3><p class="lead">Cinquante secondes de photos, de paillettes et de gâteau.</p></div></div></div></section>
+<dialog id="big" aria-label="Photo agrandie"><img alt="Photo de Tiishaa"><div><button type="button" class="line" id="bp">Précédente</button><button type="button" id="bx">Fermer</button><button type="button" class="line" id="bn">Suivante</button></div></dialog>
+
+<style>
+#tabs{display:flex;gap:8px;overflow-x:auto;margin:0 calc(-1*max(5vw,18px)) 18px;padding:4px max(5vw,18px);scrollbar-width:none}#tabs button{flex:none;min-height:46px;padding:10px 18px;font-size:16px}
+#list{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));column-gap:40px}
+#list li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f49ad633}#list span{flex:1;font:500 20px/1.25 var(--serif)}#list small{display:block;font:15px/1.4 Figtree,sans-serif;color:var(--soft)}#list button{min-height:44px;padding:8px 16px;font-size:15px}
+#sizes{margin:26px 0;padding:18px 20px;border-radius:16px;background:var(--mid)}
+</style>
+<section class="band" id="wishlist"><div class="in"><h2>Ma wishlist</h2><p class="lead">Des envies choisies avec amour. Choisis « J'offre » et préviens-moi : ça évite les doublons.</p>
+<div id="tabs" role="group" aria-label="Filtrer la wishlist"></div><ul id="list"></ul>
+<p id="sizes">Mes tailles : baskets 41, grands talons et sandales 40-41, vêtements L ou XL. Le reste est au choix, et tu es libre d'acheter où tu veux.</p>
+<a class="btn line" href="https://nianibatraore-del.github.io/tiishaa-birthday/">Voir la wishlist illustrée</a></div></section>
+
+<style>
+#messages{background:linear-gradient(var(--mid),var(--plum))}#wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-bottom:54px}
+#wall figure{background:#fff6ea;color:#4a1239;border-radius:8px;padding:24px 22px;font:500 21px/1.35 var(--serif);box-shadow:0 12px 26px #0005;white-space:pre-line}#wall figcaption{font:600 16px Figtree,sans-serif;margin-top:14px;color:#9b2a80}
+#offrir{background:var(--deep);border-radius:24px;padding:clamp(22px,5vw,48px);display:grid;gap:16px;max-width:720px;margin:auto}#offrir h3{font-size:clamp(30px,7vw,44px)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pick label{position:relative;cursor:pointer}.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.pick b{display:grid;place-content:center;min-height:52px;border-radius:14px;box-shadow:inset 0 0 0 1.5px #f49ad688;text-align:center;font-weight:600}.pick input:checked+b{background:var(--gold);color:#3a1408;box-shadow:none}.pick input:focus-visible+b{outline:3px solid var(--gold);outline-offset:3px}
+#offrir .f{display:grid;gap:6px;font-weight:600}#offrir input[type=text],textarea,select{width:100%;font:400 17px/1.5 Figtree,sans-serif;color:var(--cream);background:var(--plum);border:1.5px solid #f49ad666;border-radius:12px;padding:13px 14px;min-height:52px}textarea{resize:vertical;min-height:120px}
+#err{color:var(--gold)}#offrir small{font-size:15px;color:var(--soft)}
+</style>
+<section class="band" id="messages"><div class="in"><h2>Messages d'anniversaire</h2><p class="lead">Les mots doux de celles et ceux que j'aime.</p><div id="wall"></div>
+<form id="offrir" novalidate><h3>Laisse-moi un cadeau ou un mot</h3>
+<div class="pick" role="radiogroup" aria-label="Type d'envoi"><label><input type="radio" name="k" id="k1" value="mot" checked><b>Un mot doux</b></label><label><input type="radio" name="k" id="k2" value="cadeau"><b>Un cadeau</b></label></div>
+<label class="f" id="gl" hidden>Le cadeau<select id="gift"></select></label>
+<label class="f">Ton prénom<input type="text" id="who" autocomplete="given-name" maxlength="60"></label>
+<label class="f"><span>Ton message</span><textarea id="msg" maxlength="900" placeholder="Joyeux anniversaire Tiishaa…"></textarea></label>
+<p id="err" role="alert" hidden>Écris d'abord ton petit mot.</p>
+<a class="btn" id="send" href="https://wa.me/2250788417522" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+<button class="line" id="copy" type="button">Copier le message</button>
+<small>WhatsApp s'ouvre avec ton message prêt : il ne reste qu'à appuyer sur Envoyer. Je le reçois en privé, et j'affiche ici mes préférés.</small></form></div></section>
+
+<style>
+#tracks{list-style:none;display:grid;gap:12px;max-width:720px}#tracks button{width:100%;justify-content:flex-start;text-align:left;border-radius:18px;padding:16px 18px;gap:16px;background:var(--plum);color:var(--cream)}#tracks button:hover,#tracks .on{background:var(--mid)}
+#tracks svg{flex:none;width:52px}#tracks b{display:block;font:500 22px/1.2 var(--serif)}#tracks span span{font-weight:400;font-size:16px;color:var(--soft)}
+#bar{height:6px;border-radius:9px;background:#f49ad633;max-width:720px;margin:18px 0 28px;overflow:hidden}#playlist h3{font-size:clamp(28px,7vw,40px);margin-bottom:18px}#apple{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}#apple iframe{width:100%;height:175px;border:0;border-radius:14px;background:var(--plum)}
+#bar i{display:block;height:100%;width:0;background:var(--gold)}
+</style>
+<section class="band" id="playlist"><div class="in"><h2>Ma playlist</h2><p class="lead">Mets le volume et danse un peu pour moi.</p><ul id="tracks"></ul><div id="bar" aria-hidden="true"><i></i></div><h3>Les sons qui me ressemblent</h3><div id="apple"><iframe loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/ci/album/c%C5%93ur-de-pirate/6809754889?i=6809755020" title="Chanson 1"></iframe><iframe loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/ci/album/diva/296016891?i=296016901" title="Chanson 2"></iframe><iframe loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/ci/album/super-bass/1539773868?i=1539774201" title="Chanson 3"></iframe><iframe loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/ci/album/kese-dance/1780459822?i=1780459825" title="Chanson 4"></iframe><iframe loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/ci/album/go-shawty-its-your-birthday/1852785810?i=1852786039" title="Chanson 5"></iframe></div></div></section>
+
+<style>
+#cake{text-align:center;background:radial-gradient(ellipse 80% 60% at 50% 60%,#8a3d4a,var(--mid) 45%,var(--plum))}#cake svg{width:min(90vw,440px);margin:22px auto 8px;overflow:visible}
+.can{cursor:pointer}.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl .9s ease-in-out infinite alternate}.can:nth-child(2) .fl{animation-duration:.7s}.can.off .fl,.can.off .ha{display:none}.can:focus{outline:none}.can:focus-visible rect:first-child{stroke:var(--gold);stroke-width:3}
+@keyframes fl{from{transform:rotate(-4deg) scaleY(.94)}to{transform:rotate(4deg) scaleY(1.07)}}#wish{min-height:3.3em;font-size:19px;max-width:24em;margin:0 auto 8px}
+footer{padding:44px 18px calc(50px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--soft)}footer p:first-child{font:italic 500 30px var(--serif);color:var(--gold)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+</style>
+<section class="band" id="cake"><h2>Fais un vœu pour moi</h2><svg viewBox="0 0 460 430" role="group" aria-label="Gâteau avec trois bougies"><defs><radialGradient id="h"><stop stop-color="#ffd68c" stop-opacity=".6"/><stop offset="1" stop-color="#ffb060" stop-opacity="0"/></radialGradient></defs><g id="cans"></g><g id="tiers"></g></svg><p id="wish" aria-live="polite">Touche chaque bougie pour la souffler.</p><button id="relight" type="button" class="line" hidden>Rallumer les bougies</button></section>
+<footer><p>Merci d'être dans mon univers</p><p>Tiishaa, 21 décembre 2026</p></footer>
+</main></div>
+<canvas id="fx" aria-hidden="true"></canvas><audio id="song" src="afro.mp3" preload="auto"></audio>
+<script>{
+// Messages affichés sur le mur : [prénom, message]
+const MESSAGES=[];
+const WISH={'Petites attentions':['Bouquet de fleurs','Enveloppe surprise','Journée shopping','Brunch entre amies','Financement de mon permis de conduire'],
+'Beauté':['Parfum','Brume parfumée','Coffret maquillage','Coffret de soins visage','Belle perruque','Coffret de soins capillaires','Kit de pinceaux de maquillage'],
+'Style':['Sac à main élégant','Sac de sortie','Escarpins|40-41, grand talon','Sandales|40-41','Baskets|41','Montre élégante','Bijoux','Vêtements et tenues|L ou XL','Pyjama en satin|L ou XL','Lunettes de soleil','Portefeuille','Sac de voyage'],
+'Tech':['Nouveau téléphone portable','AirPods ou écouteurs sans fil','Enceinte JBL','Montre connectée','Appareil photo Instax Mini','Disque dur externe','Tablette','Power bank'],
+'Évasion':['Journée spa','Journée détente avec piscine','Dîner dans un beau restaurant','Dîner romantique','Séjour dans un bel hôtel','Escapade ou week-end détente'],
+'Concerts':['Concert de Tiakola','Concert de Fally Ipupa','Concert de Himra',"Concert surprise d'un autre artiste",'Pass VIP pour un concert','Billet pour un festival de musique','Pass Mother Africa Festival']};
+const TRACKS=[['Happy Birthday, version afro','Pour danser','afro.mp3'],['Happy Birthday, boîte à musique','Pour faire un vœu','chanson.mp3']];
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+// ciel
+const sk=$('sky'),S=[...Array(170)].map(()=>[Math.random(),Math.random(),Math.random()]);
+function sky(){const w=sk.width=innerWidth,h=sk.height=innerHeight,c=sk.getContext('2d');c.fillStyle='#1d0718';c.fillRect(0,0,w,h);const R=Math.max(w,h);for(const[x,y,r,k]of[[.2,.25,.6,'#7c2a78'],[.9,.7,.5,'#6a3a2a'],[.6,1,.5,'#5c1a4b']]){const g=c.createRadialGradient(x*w,y*h,0,x*w,y*h,r*R);g.addColorStop(0,k);g.addColorStop(1,k+'00');c.fillStyle=g;c.fillRect(0,0,w,h)}for(const[x,y,z]of S){c.globalAlpha=.15+z*.5;c.fillStyle=z>.8?'#f2cf7e':'#fff3f8';c.beginPath();c.arc(x*w,y*h,.5+z*z*1.5,0,7);c.fill()}c.globalAlpha=1}
+sky();let lw=innerWidth;
+// confettis
+const cv=$('fx'),g=cv.getContext('2d');let P=[],run=0,last=0;
+const size=()=>{const r=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*r;cv.height=innerHeight*r;g.setTransform(r,0,0,r,0,0)};size();addEventListener('resize',()=>{size();if(innerWidth!==lw){lw=innerWidth;sky()}});
+function frame(t){const d=Math.min(.04,(t-last)/1000);last=t;g.clearRect(0,0,innerWidth,innerHeight);P=P.filter(p=>(p.l-=d)>0&&p.y<innerHeight+40);for(const p of P){p.vx*=1-1.6*d;p.vy+=(400-p.vy*1.6)*d;p.x+=p.vx*d;p.y+=p.vy*d;p.a+=p.s*d;g.save();g.globalAlpha=Math.min(1,p.l);g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;if(p.k){const w=p.w;g.beginPath();g.moveTo(0,-w);g.quadraticCurveTo(0,0,w,0);g.quadraticCurveTo(0,0,0,w);g.quadraticCurveTo(0,0,-w,0);g.quadraticCurveTo(0,0,0,-w);g.fill()}else{g.scale(1,Math.cos(p.a*2.3));g.fillRect(-p.w/2,-p.w*.8,p.w,p.w*1.6)}g.restore()}if(P.length)requestAnimationFrame(frame);else{run=0;g.clearRect(0,0,innerWidth,innerHeight)}}
+function boom(x,y,n,v){if(calm)return;for(let i=0;i<n;i++){const a=Math.random()*6.283,u=v*(.2+Math.random());P.push({x,y,vx:Math.cos(a)*u,vy:Math.sin(a)*u-v*.6,a,s:(Math.random()-.5)*9,w:5+Math.random()*8,k:i%3==0,l:2.5+Math.random()*3,c:['#f2cf7e','#f49ad6','#d84dbd','#fff3cf','#ffb8a6'][i%5]})}if(!run){run=1;last=performance.now();requestAnimationFrame(frame)}}
+const mid=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+// musique
+const song=$('song');let cur=0;
+const ICON=on=>`<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#f2cf7e"/>${on?'<path d="M18 16h6v20h-6zM29 16h6v20h-6z" fill="#3a1408"/>':'<path d="M20 15l17 11-17 11Z" fill="#3a1408"/>'}</svg>`;
+$('tracks').innerHTML=TRACKS.map(([a,b],i)=>`<li><button type="button" data-i="${i}"><i></i><span><b>${a}</b><span>${b}</span></span></button></li>`).join('');
+const lab=()=>{$('snd').classList.toggle('off',song.paused);$('tracks').querySelectorAll('button').forEach((b,i)=>{const on=i===cur&&!song.paused;b.classList.toggle('on',i===cur);b.firstElementChild.innerHTML=ICON(on);b.setAttribute('aria-pressed',on)})};
+const play=i=>{if(i!=null&&i!==cur){cur=i;song.src=TRACKS[i][2]}$('vid').pause();const p=song.play();if(p)p.catch(lab)};
+song.onplay=song.onpause=lab;song.onended=()=>play((cur+1)%TRACKS.length);song.ontimeupdate=()=>{$('bar').firstElementChild.style.width=(song.duration?song.currentTime/song.duration*100:0)+'%'};
+$('snd').onclick=()=>song.paused?play():song.pause();$('tracks').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;i===cur&&!song.paused?song.pause():play(i)}};$('vid').onplay=()=>song.pause();addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement&&document.activeElement.tagName==='IFRAME')song.pause()},0));lab();
+// enveloppe
+let open=0;$('mail').onclick=()=>{if(open)return;open=1;play();$('env').classList.add('go');document.body.style.overflow='';
+ setTimeout(()=>{const[x,y]=mid($('mail'));boom(x,y,150,520)},calm?0:1000);
+ setTimeout(()=>{$('page').inert=false;boom(innerWidth*.12,innerHeight*.3,45,360);boom(innerWidth*.88,innerHeight*.3,45,360)},calm?0:3200);
+ setTimeout(()=>{$('env').hidden=true},calm?0:3950)};document.body.style.overflow='hidden';
+// compte à rebours
+const J=Date.parse('2026-12-21T00:00:00Z'),tick=()=>{const m=J-Date.now();let t;if(m>0){const s=Math.floor(m/1000),h=Math.floor(s/3600);t=`Jour J dans ${h>47?Math.floor(h/24)+' jours':`${h} h ${String(Math.floor(s%3600/60)).padStart(2,'0')} min ${String(s%60).padStart(2,'0')} s`}`}else t=m>-864e5?"C'est aujourd'hui !":'21 décembre 2026';if($('day').textContent!==t)$('day').textContent=t};tick();setInterval(tick,1000);
+// photos
+const ORD=[1,7,9,15,2,4,10,16,5,12,8,17,6,3,18,13,11,19,14,20];
+$('grid').innerHTML=ORD.map((n,i)=>`<button type="button" data-i="${i}" aria-label="Agrandir la photo ${i+1}"><img src="p${n}.jpg" ${i>5?'loading="lazy"':''} width="${n>14?475:720}" height="${n>14?540:n>6?972:931}" alt="Photo de Tiishaa"></button>`).join('');
+let at=0;const show=i=>{at=(i+ORD.length)%ORD.length;$('big').querySelector('img').src=`p${ORD[at]}.jpg`};
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);$('big').showModal()}};$('bp').onclick=()=>show(at-1);$('bn').onclick=()=>show(at+1);$('bx').onclick=()=>$('big').close();
+$('big').onclick=e=>{if(e.target===$('big'))$('big').close()};$('big').onkeydown=e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)};let tx=0;$('big').ontouchstart=e=>tx=e.touches[0].clientX;$('big').ontouchend=e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(at+(d<0?1:-1))};
+// wishlist
+const cats=['Tout',...Object.keys(WISH)];
+const draw=c=>{$('tabs').innerHTML=cats.map(k=>`<button type="button" class="${k===c?'':'line'}" aria-pressed="${k===c}">${k}</button>`).join('');$('list').innerHTML=Object.entries(WISH).filter(([k])=>c==='Tout'||k===c).flatMap(([,v])=>v).map(w=>{const[a,b]=w.split('|');return`<li><span>${esc(a)}${b?`<small>Taille ${b}</small>`:''}</span><button type="button" class="line" data-g="${esc(a)}" aria-label="Offrir : ${esc(a)}">J'offre</button></li>`}).join('')};draw('Tout');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){const x=$('tabs').scrollLeft;draw(b.textContent);$('tabs').scrollLeft=x}};
+$('gift').innerHTML=Object.entries(WISH).map(([k,v])=>`<optgroup label="${k}">${v.map(w=>`<option>${esc(w.split('|')[0])}</option>`).join('')}</optgroup>`).join('')+'<option>Une surprise</option>';
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('k2').checked=true;$('gift').value=b.dataset.g;sync();$('offrir').scrollIntoView({behavior:calm?'auto':'smooth'})};
+// messages
+$('wall').innerHTML=MESSAGES.length?MESSAGES.map(([n,m])=>`<figure>${esc(m)}<figcaption>${esc(n)}</figcaption></figure>`).join(''):"<figure>Le premier mot doux sera peut-être le tien.<figcaption>Écris-moi juste en dessous</figcaption></figure>";
+const F=['who','msg','gift'],KEY='tiishaa-brouillon';try{const d=JSON.parse(sessionStorage.getItem(KEY)||'{}');F.forEach(f=>{if(d[f])$(f).value=d[f]});if(d.k)$('k2').checked=true}catch(e){}
+const text=()=>{const c=$('k2').checked,n=$('who').value.trim(),m=$('msg').value.trim();return(c?`Cadeau pour Tiishaa : ${$('gift').value}`:'Mot doux pour Tiishaa')+(n?`\nDe : ${n}`:'')+(m?`\n\n${m}`:'')};
+const sync=()=>{$('gl').hidden=!$('k2').checked;$('send').href='https://wa.me/2250788417522?text='+encodeURIComponent(text());$('err').hidden=true;try{sessionStorage.setItem(KEY,JSON.stringify({who:$('who').value,msg:$('msg').value,gift:$('gift').value,k:$('k2').checked}))}catch(e){}};
+const ok=()=>{if($('k2').checked||$('msg').value.trim())return 1;$('err').hidden=false;$('msg').focus();return 0};
+$('offrir').oninput=$('offrir').onchange=sync;sync();$('offrir').onsubmit=e=>e.preventDefault();$('send').onclick=e=>{if(!ok())e.preventDefault();else boom(...mid($('send')),70,380)};
+$('copy').onclick=()=>{if(!ok())return;const d=t=>{$('copy').textContent=t;setTimeout(()=>$('copy').textContent='Copier le message',2200)};try{navigator.clipboard.writeText(text()).then(()=>d('Message copié'),()=>d('Copie impossible ici'))}catch(e){d('Copie impossible ici')}};
+// menu actif
+const L=[...document.querySelectorAll('header a')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)L.forEach(a=>{const on=a.hash==='#'+e.target.id;a.classList.toggle('on',on);if(on){const n=a.parentNode;n.scrollTo({left:a.offsetLeft-n.offsetLeft-n.clientWidth/2+a.offsetWidth/2})}})}),{rootMargin:'-45% 0px -50%'});L.forEach(a=>io.observe(document.querySelector(a.hash)));
+// gâteau
+const tier=(x,y,w,h)=>{const n=Math.round(w/42),s=w/n;let d=`M${x} ${y+12}Q${x} ${y} ${x+12} ${y}H${x+w-12}Q${x+w} ${y} ${x+w} ${y+12}V${y+24}`;for(let i=n-1;i>=0;i--){const k=y+44+(i*37%5)*6;d+=`C${x+(i+1)*s} ${k} ${x+i*s} ${k} ${x+i*s} ${y+24}`}return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#d84dbd"/><path d="M${x+w*.72} ${y}H${x+w-12}Q${x+w} ${y} ${x+w} ${y+12}V${y+h}H${x+w*.72}Z" fill="#7a2468" opacity=".55"/><path d="${d}Z" fill="#fff6ea"/>`};
+$('tiers').innerHTML=`<ellipse cx="230" cy="402" rx="218" ry="17" fill="#a87c34"/><ellipse cx="230" cy="396" rx="218" ry="15" fill="#f2cf7e"/>`+tier(50,262,360,134)+tier(115,150,230,114)+[...Array(9)].map((_,i)=>`<circle cx="${74+i*39}" cy="372" r="6" fill="#fff0bf"/>`).join('');
+$('cans').innerHTML=[165,230,295].map((x,i)=>`<g class="can" tabindex="0" role="button" aria-label="Souffler la bougie ${i+1}"><rect x="${x-32}" y="10" width="64" height="150" rx="10" fill="transparent"/><circle class="ha" cx="${x}" cy="62" r="72" fill="url(#h)"/><rect x="${x-7}" y="88" width="14" height="66" rx="3" fill="#fff0bf"/><path d="M${x-7} 112l14 -10M${x-7} 130l14 -10M${x-7} 148l14 -10" stroke="#d84dbd" stroke-width="4"/><path class="fl" d="M${x} 34C${x+6} 54 ${x+17} 62 ${x+14} 76C${x+11} 89 ${x-11} 89 ${x-14} 76C${x-17} 62 ${x-5} 54 ${x} 34Z" fill="#ffc567"/></g>`).join('');
+const C=[...document.querySelectorAll('.can')],txt=$('wish').textContent;
+C.forEach(c=>{const f=()=>{if(c.classList.contains('off'))return;c.classList.add('off');const n=C.filter(q=>!q.classList.contains('off')).length;if(n)$('wish').textContent=n>1?'Encore deux bougies !':'Encore une !';else{$('wish').textContent='Bravo ! Merci pour ton vœu, je le garde précieusement.';$('relight').hidden=false;const[x,y]=mid($('tiers'));boom(x,y-60,190,580)}};c.onclick=f;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+$('relight').onclick=()=>{C.forEach(c=>c.classList.remove('off'));$('wish').textContent=txt;$('relight').hidden=true};
+}</script></body></html>
